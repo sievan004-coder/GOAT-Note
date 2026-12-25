@@ -6,20 +6,20 @@
   <title>The GOAT Note — User Manual</title>
   <style>
     :root {
-      --bg-app: #0b0d11;
-      --bg-panel: #13161d;
-      --bg-elevated: #1b1f29;
-      --bg-hover: #242936;
-      --border: #262c3a;
-      --border-strong: #374054;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
+      --bg-app: #eef2f6;
+      --bg-panel: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
       --text-muted: #64748b;
-      --accent: #38bdf8;
+      --accent: #0369a1;
       --accent-dim: rgba(56, 189, 248, 0.14);
       --warn-bg: rgba(245, 158, 11, 0.11);
       --warn-border: rgba(245, 158, 11, 0.45);
-      --warn-text: #fbbf24;
+      --warn-text: #92400e;
       --radius: 10px;
     }
 
@@ -40,7 +40,7 @@
       top: 0;
       z-index: 50;
       height: 58px;
-      background: rgba(19, 22, 29, 0.92);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -90,12 +90,12 @@
     }
     .btn-primary {
       background: var(--accent);
-      color: #07131e;
+      color: #ffffff;
       border-color: var(--accent);
     }
     .btn-primary:hover {
-      background: #7dd3fc;
-      border-color: #7dd3fc;
+      background: #075985;
+      border-color: #075985;
     }
 
     /* Layout */
@@ -152,7 +152,7 @@
       min-width: 0;
     }
     .hero {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(19, 22, 29, 0.96) 60%);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(255, 255, 255, 0.96) 60%);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 32px;
@@ -347,6 +347,12 @@
       text-decoration: none;
     }
 
+    @media (max-width: 600px) {
+      .doc-header { padding: 0 12px; }
+      .brand { font-size: 14px; }
+      .btn-link { white-space: nowrap; padding: 7px 10px; }
+      .header-actions .btn-link:not(.btn-primary) { display: none; }
+    }
     @media (max-width: 900px) {
       .layout {
         grid-template-columns: 1fr;
@@ -410,7 +416,15 @@
       <!-- 1. GETTING STARTED -->
       <section id="getting-started">
         <h2>1. Getting Started</h2>
-        <p>The GOAT Note runs completely inside your browser as a single self-contained file (<code>index.html</code>). There are no accounts, subscriptions, or cloud uploads required.</p>
+        <h3>Install it as an app</h3>
+        <ul>
+          <li><strong>Android:</strong> open the site in Chrome and tap <strong>Install app on this device</strong> in the Explorer sidebar.</li>
+          <li><strong>Windows, Mac or Linux:</strong> open the site in Chrome or Edge and click the same button.</li>
+          <li><strong>iPhone and iPad:</strong> open the site in Safari, tap Share, then <strong>Add to Home Screen</strong>. The installed app keeps its own notes, so Export first and Import them in the app.</li>
+        </ul>
+        <h3>Open your documents</h3>
+        <p><strong>Open File</strong> accepts PDFs and images (which you can write on), Word <code>.docx</code> and text files (read only), and GOAT Note files. On a laptop you can also drag files in, or right-click a file and choose <strong>Open with</strong>. On Android, use <strong>Share</strong> and pick GOAT Note. Files stay on your device.</p>
+        <p>The GOAT Note runs completely inside your browser from files that all ship with the app. There are no accounts, subscriptions, or cloud uploads required.</p>
         <div class="grid">
           <div class="card">
             <h4>Open Online</h4>
@@ -418,7 +432,7 @@
           </div>
           <div class="card">
             <h4>Run Completely Offline</h4>
-            <p>Download <code>index.html</code> (and <code>manual.html</code> for offline help) from the repository and double-click <code>index.html</code> anytime without internet.</p>
+            <p>Download the whole repository, keep its files together in one folder, and double-click <code>index.html</code> anytime without internet.</p>
           </div>
           <div class="card">
             <h4>Check What's New</h4>
@@ -554,7 +568,7 @@
           <li><strong>File Compatibility:</strong> Notes save as <code>.goatnote</code> files. Legacy <code>.inknote</code> and <code>.json</code> files are automatically recognized when opening or importing.</li>
           <li><strong>Renaming &amp; Deleting:</strong> Click the pencil icon (<code>✎</code>) to rename or <code>✕</code> to delete any note, folder, or file—both in <strong>Browser Storage</strong> (where buttons stay visible on phones/tablets) and in connected PC folders. Omitting the extension when renaming a file automatically keeps the original extension.</li>
           <li><strong>Bottom-Left Import &amp; Export (Browser Storage):</strong> When no local PC folder is connected, clearly visible <strong>Import</strong> and <strong>Export</strong> buttons sit at the bottom-left of the Explorer sidebar along with an IndexedDB backup reminder. Once you connect a PC folder on desktop, that footer hides automatically.</li>
-          <li><strong>Open PDF (Instant-Open):</strong> Click <strong>Open PDF</strong> in the sidebar to import any multi-page PDF. The first few pages open right away while the rest load smoothly in the background, prioritizing the pages you're currently viewing.</li>
+          <li><strong>Open File (Instant-Open):</strong> Click <strong>Open File</strong> in the sidebar to import any multi-page PDF. The first few pages open right away while the rest load smoothly in the background, prioritizing the pages you're currently viewing.</li>
           <li><strong>PDF Reading History &amp; Page Jump:</strong> The app remembers where you left off in each PDF and returns you there when you reopen it. In Page Mode, a floating page navigation pill in the bottom-right corner lets you jump to any page or tap <strong>↑</strong> to go straight back to Page 1.</li>
           <li><strong>Close PDF (×):</strong> Use the red-highlighted <strong>×</strong> button to cleanly close the active PDF from view. Deleting the currently open file also clears it from the workspace immediately.</li>
           <li><strong>Export PDF:</strong> Click the blue Export icon in the top-right corner to export your note as a clean PDF.</li>
